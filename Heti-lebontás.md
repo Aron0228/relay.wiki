@@ -75,3 +75,23 @@ A negyedik hét fókusza a GitHub-bal való összeköttetés, azon belül is az 
 - Sikeres reprodukció esetén ember által követhető reprodukciós lépések készülnek
 - A teszt eredménye automatikusan visszakerül a megfelelő GitHub issue-ba
 - Egy GitHub issue-hoz tartozó futások és azok eredményei a webes kliensen visszanézhetők
+
+# 5. hét
+Az ötödik hét fókusza a PR fixek verifikálása. Itt már az agentnek fel kell tudnia építeni egy kontextust a PR változtatásai, leírása és linkelt issue-ja alapján, és döntenie kell, hogy a kapott PR preview konténeren a linkelt hiba megoldódott-e.
+
+- Új task felvétele PR komment alapján
+- GitHub kontextus gyűjtéshez interface
+- Kontextus gyűjtő agent (system prompt)
+- Kinyert kontextusok perzisztálása
+- Fix verifier agent
+- Eredmények mentése, visszajelzés GitHub-ra
+- PR UI megjelenítés
+
+# 6. hét
+- Egy GitHub pull requestből komment segítségével elindítható egy fix verification futás
+- A rendszer képes összegyűjteni és strukturált kontextussá alakítani a PR leírását, változtatásait és a kapcsolódó issue információit
+- A kinyert kontextus perzisztálva van és később visszanézhető
+- A fix verifier agent a PR preview környezeten képes ellenőrizni, hogy a linkelt issue-ban leírt hiba továbbra is reprodukálható-e
+- A futás végén strukturált fix verification verdict keletkezik
+- Az eredmény és a releváns indoklás automatikusan visszakerül a megfelelő GitHub pull requestbe
+- Egy pull requesthez tartozó verification futások, kontextusok és eredmények kliensen visszanézhetők
