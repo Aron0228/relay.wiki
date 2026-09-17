@@ -87,7 +87,7 @@ Az ötödik hét fókusza a PR fixek verifikálása. Itt már az agentnek fel ke
 - Eredmények mentése, visszajelzés GitHub-ra
 - PR UI megjelenítés
 
-# 6. hét
+### Elfogadási kritériumok
 - Egy GitHub pull requestből komment segítségével elindítható egy fix verification futás
 - A rendszer képes összegyűjteni és strukturált kontextussá alakítani a PR leírását, változtatásait és a kapcsolódó issue információit
 - A kinyert kontextus perzisztálva van és később visszanézhető
@@ -95,3 +95,75 @@ Az ötödik hét fókusza a PR fixek verifikálása. Itt már az agentnek fel ke
 - A futás végén strukturált fix verification verdict keletkezik
 - Az eredmény és a releváns indoklás automatikusan visszakerül a megfelelő GitHub pull requestbe
 - Egy pull requesthez tartozó verification futások, kontextusok és eredmények kliensen visszanézhetők
+
+# Mérföldkő
+Itt már kvázi vállalható az alkalmazás.
+
+# 6. hét
+A hatodik héten kerül be a "self-teaching effect". Itt már egy-egy környezetről az agentnek saját, mélyebb tudást kell tudnia kialakítani, amely minden futás után gyarapodhat/korrigálódhat.
+
+- Environment knowledge modell -> Ebben többfajta "tudás" lesz
+- Knowledge patch modell
+- Korábbi futásokból származó tapasztalatok perzisztálása
+- Tudáselemekhez confidence és verifikációs információ tárolása
+- Releváns environment knowledge visszakeresése agent futás előtt és közben
+- Environment knowledge UI megjelenítés
+
+### Elfogadási kritériumok
+
+- Az agent képes egy futás során új environment specifikus tudáselemeket, tudáselem patcheket létrehozni
+- A létrehozott tudás későbbi futások során visszakereshető és felhasználható
+- Egy tudáselemhez tárolható annak forrása, megbízhatósága és utolsó ellenőrzésének ideje
+- Kliensen visszanézhető, hogy milyen tudást tárol az alkalmazás adott environmentről
+
+# 7. hét
+A hetedik hét annak a problémáját kell megoldja, hogy hogyan lesz az agentek tudásbázisa összhangban egy environment tényleges állapotával.
+Itt felmerülnek az alábbi problémák:
+- Egy PR-t ellenőriz a rendszer, de nem biztos hogy bekerül végül master-be a PR
+- Bekerülhet olyan PR, amit nem nézett meg agent
+- A telepített környezeteknek általában idő kell, mire egy-egy PR hatása megjelenik rajtuk, ebben a holtidőben minden patchet úgy kezelni, hogy az releváns, zavaró lehet az agentnek, esetleg ajánlhat inkonzisztens állapotot a tudás bázisba
+
+Jelenleg a legjobb megoldás ami eszembe jutott, az az, hogy minden futó agent megkapja a lehetségesen releváns tudás patch-eket (például route alapján, ha mondjuk neki a /profile/settings alatt kell valamit tesztelnie, akkor megkapja az összes olyan patchet, ami ezen a route-on keletkezett), és azt is vissza kell adnia, hogy melyek azok a patchek, amik beemelhetők a tudásbázisba.
+Ez jó, de bizonyos patchek így kimaradhatnak, mert pl. sokáig nem jön PR arra a route-ra, amire vontakozik a patch. Ezt az általános teszteléses fázis fogja megoldani, ez a hét még ezzel a problémával nem fog foglalkozni, csak opportunisztikus validációval fog foglalkozni.
+
+- Knowledge patch relevancia meghatározása futási kontextus alapján
+- Releváns, még nem megerősített patchek átadása az agentnek
+- Patch verifikációs eredmény visszaadása az agent futás eredményében
+- Patch státusz és lifecycle kialakítása
+- Megerősített patchek beemelése az environment knowledge-be
+- Cáfolt vagy bizonytalan patchek kezelése
+- Patch és knowledge változások auditálása / historizálása
+- Knowledge patch-ek és azok állapotának UI megjelenítése
+
+### Elfogadási kritériumok
+- Egy agent futás csak a számára releváns, még nem megerősített knowledge patcheket kapja meg
+- Az agent képes jelezni, ha a futás során olyan állapotot figyelt meg, amely egy knowledge patchet megerősít vagy cáfol
+- A patch verifikáció eredménye perzisztálva van és visszakövethető
+- Egy megerősített patch kontrolláltan beemelhető az aktív environment knowledge-be
+- Egy cáfolt vagy bizonytalan patch nem módosítja automatikusan az aktív tudásbázist
+- A knowledge patch-ek lifecycle-ja és forrása később visszanézhető
+- A kliensen látható, hogy mely patchek várnak megerősítésre, melyek kerültek elfogadásra, illetve melyeket cáfolták
+
+# 8. hét
+A nyolcadik hét fókusza az általános tesztelés, régi patchek opportunisztikus elemzése és az új hibák jelzése. Itt már nem csak reprodukció és fix ellenőrzést kell tudnia a rendszernek, hanem bizonyos hibákat magától kell tudnia jelezni.
+Mivel feltételezhetően ezeket arra az időszakra fogja a felhasználó időzíteni (bár ezt UI-ban jelezni kell majd, hogy érdemes estére/inaktív órákra időzíteni) amikor épp mindegyik worker szabad, így itt már lehet egy subagent + orchestrator struktúrában gondolkodni, ahol egy orchestrator szerepű agent osztja szét a subagentek között a feladatokat (pl. 1. subagent teszteli az "A" menüpontot, 2. subagent a "B" menüpontot, stb.).
+
+- Environmentre beállítható időzítések általános tesztre
+- Orchestrator + subagent struktúra kialakítása
+- Talált issue-k kigyűjtése
+  - Issue candidate-eket tudnak a subagentek gyűjteni, ezeket az orchestrator visszaellenőrzi, hogy tényleg valid-e
+- Subagenteknek a releváns tudás patchek kiosztása, verifikációja
+- Eredmények perzisztálása
+- Issue UI interface -> A kliensen látható lesz, hogy talált valamit a rendszer, ezt ha a felhasználó jóváhagyja, akkor GitHub-ra felkerül az issue
+
+### Elfogadási kritériumok
+- Egy environmenthez beállítható ismétlődő általános tesztelési időzítés
+- Az időzített futás automatikusan elindul a beállított időpontban
+- Az orchestrator agent képes a tesztelendő területeket több subagent között felosztani
+- A subagentek egymástól függetlenül képesek végrehajtani a rájuk kiosztott tesztelési feladatokat
+- A subagentek képesek potenciális hibákat issue candidate-ként rögzíteni
+- Az orchestrator képes a subagentek által talált issue candidate-eket visszaellenőrizni és kiszűrni a nem megerősíthető találatokat
+- A subagentek számára releváns, korábban nem megerősített knowledge patchek kioszthatók és a futás során verifikálhatók
+- A teljes futás, a subagent feladatok, a talált issue candidate-ek és a patch verifikációs eredmények perzisztálva vannak
+- A kliensen visszanézhető egy általános tesztelési futás eredménye és az abból származó issue candidate-ek
+- Egy megerősített issue candidate felhasználói jóváhagyás után GitHub issue-ként létrehozható
