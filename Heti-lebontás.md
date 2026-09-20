@@ -3,12 +3,12 @@ A lebontás 10 hétre van tervezve, hogy maradjon idő bőven.
 # 1. hét
 Ezen a héten a repo inicializáció lesz fókuszban, app-ok inicializálása, adatbázis kapcsolat, az Oauth flow implementálása és a GitHub app integrációja.
 
-- [ ] Repo inicializálása (api - Loopback4, web-client - Angular, mobile-client - Flutter)
-- [ ] Adatbázis kapcsolat (db-migrate és a postgres loopback datasource)
-- [ ] Alap CI (lint + test)
-- [ ] Vitest setup (loopback mocha-t használ alapból, de én jobban szeretem a Vitest-et)
-- [ ] Oauth flow projekt (ki lesz bontva egy projektben, alap UI a webes és a mobilos kliensnek)
-- [ ] GitHub App Integration projekt (ki lesz bontva egy projektben)
+- Repo inicializálása (api - Loopback4, web-client - Angular, mobile-client - Flutter)
+- Adatbázis kapcsolat (db-migrate és a postgres loopback datasource)
+- Alap CI (lint + test)
+- Vitest setup (loopback mocha-t használ alapból, de én jobban szeretem a Vitest-et)
+- Oauth flow projekt (ki lesz bontva egy projektben, alap UI a webes és a mobilos kliensnek)
+- GitHub App Integration projekt (ki lesz bontva egy projektben)
 
 ### Elfogadási kritériumok
 - Be lehet jelentkezni a webes és a mobilos kliensen keresztül
@@ -19,13 +19,13 @@ Ezen a héten a repo inicializáció lesz fókuszban, app-ok inicializálása, a
 # 2. hét
 A második hét fókusza a Playwright interface kialakítása, teszt szkriptekkel. Ezen az interface-n keresztül fogja tudni az AI agent tesztelni majd a későbbiekben a teszt site-okat.
 
-- [ ] Playwright interface
-- [ ] Worker infrastruktúra kialakítása
-- [ ] Teszt szkriptek futtatásának támogatása
-- [ ] Perzisztált eseménynapló a worker adott futásának eseményeiről
-- [ ] Worker folyamat leállítása
-- [ ] Streaming és visszanézhető videó mentés a worker session-ökről
-- [ ] UI megjelenítés: worker állapotok (foglalt, szabad), worker megfigyelés
+- Playwright interface
+- Worker infrastruktúra kialakítása
+- Teszt szkriptek futtatásának támogatása
+- Perzisztált eseménynapló a worker adott futásának eseményeiről
+- Worker folyamat leállítása
+- Streaming és visszanézhető videó mentés a worker session-ökről
+- UI megjelenítés: worker állapotok (foglalt, szabad), worker megfigyelés
 
 ### Elfogadási kritériumok:
 - Előre definiált Playwright teszt szkriptek worker környezetben futtathatók
@@ -40,12 +40,12 @@ A második hét fókusza a Playwright interface kialakítása, teszt szkriptekke
 # 3. hét
 A harmadik héten kerül be az AI a folyamatba. A döntéshozatalok, véleményformálás, stb. már teljesen az AI agent-re lesz bízva.
 
-- [ ] AI kommunikációs interface OpenAI API kompatibilis providerrel (Ollama a fő, de a cél, hogy bármilyen OpenAI API provider ráköthető legyen)
-- [ ] System Prompt
-- [ ] Agentic Loop, tool-okkal, hard cappel
-- [ ] AI activity / reasoning summary streaming
-- [ ] Eredmények perzisztálása, verdict
-- [ ] UI megjelenítés
+- AI kommunikációs interface OpenAI API kompatibilis providerrel (Ollama a fő, de a cél, hogy bármilyen OpenAI API provider ráköthető legyen)
+- System Prompt
+- Agentic Loop, tool-okkal, hard cappel
+- AI activity / reasoning summary streaming
+- Eredmények perzisztálása, verdict
+- UI megjelenítés
 
 ### Elfogadási kritériumok:
 - Az AI kommunikációs réteg OpenAI API-kompatibilis provideren keresztül használható
