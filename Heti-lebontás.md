@@ -167,3 +167,38 @@ Mivel feltételezhetően ezeket arra az időszakra fogja a felhasználó időzí
 - A teljes futás, a subagent feladatok, a talált issue candidate-ek és a patch verifikációs eredmények perzisztálva vannak
 - A kliensen visszanézhető egy általános tesztelési futás eredménye és az abból származó issue candidate-ek
 - Egy megerősített issue candidate felhasználói jóváhagyás után GitHub issue-ként létrehozható
+
+# 9. hét
+A kilencedik hét fókusza a rendszer kiértékelése, megbízhatóságának vizsgálata és a fontosabb mérési eredmények összegyűjtése. A cél az lenne, hogy az alkalmazás érthető magyarázatot tudjon adni az ismereteiből vizuálisan, illetve hogy a felhasználó egy agent-től tudjon kérdezni a miértekről.
+
+- Assistant -> tool call-lal, restrictálva
+- Dashboardok metrikákhoz (naponta frissülő)
+- AI insight (ugyanaz az Assistant) generálása egy-egy dashboard-hoz (pl. "Azért csökkent az agentek pontossága, mert az xy UI elem szerepe nem egyértelmű")
+- Insight-ból issue (visszatérő problémákra, mint pl. a fenti példa)
+
+### Elfogadási kritériumok
+- A rendszer képes a futásokból származó főbb teljesítmény- és minőségi metrikákat aggregálni és megjeleníteni
+- A dashboardok naponta frissülő aggregált adatokból dolgoznak
+- A felhasználó természetes nyelven kérdezhet az Assistanttól a rendszer működéséről, futásairól és metrikáiról
+- Az Assistant kizárólag előre definiált és korlátozott toolokon keresztül fér hozzá az alkalmazás adataihoz
+- Az Assistant képes több futásból és metrikából származó információk összekapcsolására és értelmezésére
+- Egy dashboardhoz az Assistant képes releváns AI insightot generálni
+- Az AI insightokhoz visszakövethetők azok a metrikák, futások vagy események, amelyek alapján a következtetés született
+- Az Assistant bizonytalan esetben nem állít feltételezett okot tényként
+- Egy visszatérő problémát leíró insightból felhasználói jóváhagyással GitHub issue hozható létre
+- A létrehozott issue tartalmazza a problémához kapcsolódó releváns kontextust és bizonyítékokat
+
+# 10. hét
+
+A tizedik hét fókusza a rendszer stabilizálása, kiértékelése. Ezen a ponton már nem kerülnek be új fő funkciók.
+
+- Teljes rendszer end-to-end tesztelése
+- Hibák és flaky flow-k javítása
+- Demo környezet és az alkalmazás futtatása saját magán, illetve az önlaboromon
+
+### Elfogadási kritériumok
+
+- A fő user flow-k stabilan és reprodukálhatóan működnek
+- Nincs ismert kritikus hiba
+- A tipikus failure case-ek kontrolláltan kezelhetők
+- Az alkalmazás eredményei kimutathatók éles környezeteken
