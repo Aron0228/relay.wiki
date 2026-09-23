@@ -3,7 +3,7 @@
 ---
 
 - [[Heti lebontás]]
-- [[]]
+- [[Adatbázis terv]]
 
 ---
 
