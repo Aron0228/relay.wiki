@@ -5,6 +5,7 @@
 - [[Heti lebontás]]
 - [[Adatbázis terv]]
 - [[Funkcionális leírás]]
+- [[Feladatkiírás]]
 
 ---
 
