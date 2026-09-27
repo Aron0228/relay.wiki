@@ -4,3 +4,11 @@ A feladat célja egy olyan AI-alapú rendszer megtervezése és megvalósítása
 
 A feladat megoldásával egy olyan rendszer készíthető, mely a tesztelők (QA) munkáját könnyítheti.
 
+A hallgató feladatának a következőkre kell kiterjednie:
+- Tekintse át az autonóm AI ágensek, a böngészőautomatizáció és az AI alapú szoftvertesztelés releváns megoldásait.
+- Tervezze meg és valósítsa meg a tesztelések végrehajtására alkalmas, több klienssel rendelkező rendszer alapjait és háttér process (worker) architekúráját, annak skálázhatóságát.
+- Valósítsa meg az alkalmazás GitHub integrációját, mellyel webhook-okon keresztül az alkalmazás értesítéseket kap az Issue-król, Pull Request-ekről, illetve visszacsatolást küldhet GitHub-ra, és ezt építse be a reprodukciós és ellenőrző teszteléses pipeline-ba.
+- Tervezze meg és implementálja a környezetspecifikus tudásbázist, a felmerülő konkurencia problémákat elemezze és javítsa az architektúrát.
+- Valósítson meg több ágens együttműködésére épülő, időzíthető autonóm tesztelési folyamatot, mely támogatja a tesztelendő alkalmazás felosztott vizsgálatát és potenciális hibák felismerését.
+- Készítsen az alkalmazás eredményeit átfogó, vizuális felhasználói felületet (dashboard-ok).
+- Tesztelje az alkalmazást, folyamatosan növekvő unit, integration, e2e tesztek mellett manuálisan több, komplexitásában eltérő oldalon, értékelje a tudásbázisnak a tesztek idő- és lépésigényére gyakorolt csökkentő hatását, majd az alkalmazást hasonlítsa össze egy konkurens termékkel (Mabl).
