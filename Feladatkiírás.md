@@ -7,12 +7,13 @@ A feladat célja ezen két komponens összekötése egy olyan alkalmazásba, mel
 // Ezt megint itt hagyom, nem férne el egy oldalon ha ezt használnám.
 A feladat célja egy olyan AI-alapú rendszer megtervezése és megvalósítása, amely nagy nyelvi modellekkel (LLM-ek) és böngészőautomatizációs eszközök (Playwright) segítségével képes interaktív, böngészőalapú alkalmazások tesztelésére. A rendszer GitHub-integráción (GitHub App) keresztül támogatná hibajegyek (Issue-k) reprodukcióját és pull requestek változtatásainak tesztelését. A tesztelések során szerzett információkból környezetspecifikus tudásbázist építene, melyet későbbi futások során felhasználna és fejlesztene (patch-eken és opportunisztikus patch ellenőrzésen/elfogadáson keresztül). A rendszer támogatná az időzített (cron-alapú), teljeskörű (end-to-end/E2E) tesztelést, melyet egy hierarchikus multi-agent architektúra vezérelne. A teljes körű teszteken felmerült hibákat a rendszer jelezné, melyekből a felhasználó jóváhagyásával GitHub issue készülne az integráció segítségével.
 
+// NEM KELL
 A feladat megoldásával egy olyan alkalmazás készíthető, amely könnyen beépíthető alkalmazások fejlesztési folyamatába, és nagy mértékben segítené a manuális tesztelők munkáját.
 
 A hallgató feladatának a következőkre kell kiterjednie:
 - Tervezze meg és valósítsa meg a tesztelések végrehajtására alkalmas, több klienssel rendelkező rendszer alapjait és worker architekúráját.
 - Valósítsa meg az alkalmazás GitHub integrációját, és ezt építse be a reprodukciós és ellenőrző teszteléses pipeline-ba.
-- Készítsen tervet és implemetációt a környezetspecifikus tudásbázishoz, a felmerülő konkurencia problémákat elemezze és javítsa.
-- Valósítson meg több ágens együttműködésére épülő, időzíthető autonóm tesztelési folyamatot, mely támogatja a tesztelendő alkalmazás felosztott vizsgálatát és potenciális hibák felismerését.
-- Készítsen az alkalmazás eredményeit ismertető, vizuális felhasználói felületet (dashboard-ok).
-- Tesztelje az alkalmazást, folyamatosan növekvő unit, integration, end-to-end tesztek mellett manuálisan több, komplexitásában eltérő alkalmazáson, értékelje a tudásbázisnak a tesztek idő- és lépésigényére gyakorolt hatását, majd az alkalmazást hasonlítsa össze egy hasonló termékkel (Mabl).
+- Készítsen tervet és implementációt a környezetspecifikus tudásbázishoz, a felmerülő konkurencia problémákat elemezze és javítsa.
+- Tervezze és valósítsa meg a multi-agent architektúrát és a teljeskörű tesztelés architektúráját
+- Készítsen az alkalmazás eredményeit ismertető, vizuális felhasználói felületet.
+- Tesztelje a kész rendszert több, komplexitásában eltérő alkalmazáson, értékelje a tudásbázisnak a tesztek idő- és lépésigényére gyakorolt hatását, majd az alkalmazást hasonlítsa össze egy hasonló termékkel (Mabl).
