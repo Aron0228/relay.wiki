@@ -95,3 +95,7 @@ A UserProfile a session részeként kerül tárolásra, cache hit esetén nincs 
 - lejárt session
 - manipulált Cookie/session token
 - logout
+
+### Alap kliens
+- `Continue with GitHub` gomb, kattintásra elindul a login flow
+- sikeres authentikáció esetén kiíródik a képernyőre a `/api/sessions/me` response-a
