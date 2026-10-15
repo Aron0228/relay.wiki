@@ -8,6 +8,8 @@
 | Összefoglaló          | 1 oldal    | 5.                | -          |
 | Abstract              | 1 oldal    | 6.                | -          |
 
+..., bármi ami még kötelező, erre számolok még 2 oldalt. Ha kimaradna oldal innen, akkor van bőven lehetőség megtölteni.
+
 ## Tartalom
 | Oldalcím                      | Terjedelem | Tervezett oldalak | Megjegyzés |
 |-------------------------------|------------|-------------------|------------|
