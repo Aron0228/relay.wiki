@@ -1,0 +1,22 @@
+## Kötelezők
+| Oldalcím              | Terjedelem | Tervezett oldalak | Megjegyzés |
+|-----------------------|------------|-------------------|------------|
+| Címlap                | 1 oldal    | 1.                | -          |
+| Tartalomjegyzék       | 1 oldal    | 2.                | -          |
+| Feladatkiírás         | 1 oldal    | 3.                | -          |
+| Hallgatói nyilatkozat | 1 oldal    | 4.                | -          |
+| Összefoglaló          | 1 oldal    | 5.                | -          |
+| Abstract              | 1 oldal    | 6.                | -          |
+
+## Tartalom
+| Oldalcím                      | Terjedelem | Tervezett oldalak | Megjegyzés |
+|-------------------------------|------------|-------------------|------------|
+| Bevezetés                     | 2 oldal    | 9-10.             | Motiváció, Problémakör pontosítása, Saját tapasztalataim esetleg |
+| Szakirodalmi háttér           | 7 oldal    | 11-17.            | Tesztelési alapfogalmak amik megjelennek az alkalmazásban (pl. regresszió, javításellenőrzés, stb.), Tudáskezelés (nem a belső súlyait változtatja meg a modellnek, hanem kb nudge arra vonatkozóan, hogy mit hol talál, stb.) |
+| Technológiai háttér           | 5 oldal    | 18-22.            | Használt technológiák (Loopback4, Angular, stb.), azok miértje. |
+| Követelmények és rendszerterv | 5 oldal    | 23-27.            | Rendszerről diagrammok, db séma, aktivitásdiagram egy teljes tesztelési feladatról, jogosultságkezelési modell, kliens wireframe-k (Figma-ból), magyarázatok, döntések mögötti miértek |
+| Megvalósítás                  | 8 oldal    | 28-35.            | Session kezelés, Jogosultságkezelés, GitHub app, Workerek, AI (prompt, ReAct, kontextus, validáció, stb. Itt meg kell jelennie a prompt magyarázatban, hogy mi miért van benne.), Tudáskezelés, multi-agent tesztelés, Kliensek és dashboardok |
+| Tesztelés és értékelés        | 6 oldal    | 36-41.            | Alkalmazás CI-je (GitHub actions), QA-je (unit, integration, acceptance, e2e automatizált tesztjei), Mérési terv (hogyan teszteltem manuálisan az alkalmazást), Összehasonlítás a mabl-lel (itt ki kell emelni hogy free trial a mabl), Esettanulmány (egy külön teszt Github repository-ban le szeretném tesztelni direkt hibás illetve jól működő teszt oldalakkal. Itt fontos, hogy nem fogok külön demó alkalmazást csinálni a tesztre, hanem csak ebben a repository-ban fogom felvenni az issue-kat és ráirányítom egy teszt oldalra (pl. https://academybugs.com), bár ha marad idő, akár beleférhet egy saját teszt oldal.), Korlátok, hibák, esetleges megoldások (mert van valamilyen szinten) |
+| Összegzés                     | 1 oldal    | 42.               | Következtetések (pl. valamely esetekben nem tesz hozzá a tudásbázis a teszteléshez), Kompromisszumok, Továbbfejlesztési lehetőségek |
+| Irodalomjegyzék               | 2 oldal    | 43-44.            |            |
+| Telepítés/egyéb               | 1 oldal    | 45.               |            |
