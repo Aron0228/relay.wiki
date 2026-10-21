@@ -61,5 +61,24 @@ A felhasznált szakirodalmat folyamatosan gyűjteni kell.
 
 - [ ] **6. Tesztelés és értékelés (6 oldal)**
   - [ ] **6.1 Az alkalmazás működésének ellenőrzése** -> mit és hogyan teszteltem, mikre kiterjedően kapott automatizált teszteket
-  - [ ] 
+
+
+## Heti lebontás
+### 7. hét
+Itt be kell hozni a lemaradást.
+- [ ] 3. fejezet teljes egészében -> 3 oldal
+- [ ] 4.1, 4.2, 4.3, 4.4 -> 4 oldal
+- [ ] 5.1 -> 1 oldal
+
+Összesen 8 oldal.
+
+Utána 4. heti implementáció tervezési, majd implementációs teendők, majd:
+- [ ] 5.3 -> 1 oldal
+
+### 8. hét
+Itt a jogosultságkezelést meg kell csinálni, majd:
+- [ ] 4.5 -> 1 oldal
+- [ ] 5.2, 5.4 -> 2 oldal
+
+összesen 3 oldal, teljesen 12 oldal.
 
