@@ -22,3 +22,29 @@
 | Összegzés                     | 1 oldal    | 42.               | Következtetések (pl. valamely esetekben nem tesz hozzá a tudásbázis a teszteléshez), Kompromisszumok, Továbbfejlesztési lehetőségek |
 | Irodalomjegyzék               | 2 oldal    | 43-44.            | Felhasznált irodalom, rfc-k, best practice-k |
 | Telepítés/egyéb               | 1 oldal    | 45.               | Repo link, futtatási feltételek (postgre, redis, stb.), környezeti változók how-to, futtatási minta, deployment link |
+
+## Részletes lebontás terv
+- [x] **3. Technológiai Háttér (3 oldal)**
+  - [x] **3.1 Szerveroldali alkalmazás**
+  - [x] **3.2 Adattárolás**
+  - [x] **3.3 Feladatvégrehajtás, böngészőautomatizáció és AI-kapcsolat**
+  - [x] **3.4 Kliensek és GitHub Integráció**
+  - [x] **3.5 Fejlesztést támogató eszközök**
+
+Ennek a fejezetnek a célja áttekintést adni a felhasznált technológiákról, eszközökről.
+
+- [ ] **4. Követelmények és Rendszerterv**
+  - [ ] **4.1 Követelmények és rendszerhatárok**
+    - [ ] **4.1.1 Felhasználói célok és funkcionális követelmények** -> Kik a célcsoport, és mire használják (mik az "elvárásaik")
+    - [ ] **4.1.2 Minőségi követelmények és korlátok** -> Mik az én "elvárásaim", jogosultságkezelés, LLM kezelési elvárások (bizonytalanság, szolgáltatói kiesés kezelése, stb.), korlátozhatóság (egy workspace max 3 workert futtathat), stb.
+  - [ ] **4.2 A rendszer fő egységei és külső kapcsolatai** -> Webes, mobilos kliens, api, db-k, LLM provider, GitHub, workerek. Ábrán szépen, de itt még csak az lenne felsorolva, hogy mik vesznek részt, felületesen, rendszer határokkal (github külső dolog, felhasználó külső dolog, maga a rendszer pedig egy téglalapban lenne).
+  - [ ] **4.3 A tesztelési feladatok életútja**
+    - [ ] **4.3.1 Indítás, sorba állítás és végrehajtás** -> honnan indulhat egy tesztelési feladat, hogyan kerül "igény"-ből "teljesített" státuszba
+    - [ ] **4.3.2 Megfigyelés, lezárás és utófeldolgozás** -> mit és mikor lát ebből a felhasználó, mikor van vége, milyen utólagos feladatok vannak (problémák jelzése, felhasználói jóváhagyás esetén github issue, eredmények átkerülése github-ra)
+  - [ ] **4.4 Hitelesítés és munkamenetek** -> Teljes authentikációs flow, szekvenciadiagrammal, kinek és mikor milyen feladata van. Majd magának a munkamenetnek az életútja, mikor ér véget, stb.
+  - [ ] **4.5 Jogosultságkezelési modell** -> Mely erőforrás kié, ennek az a célja, hogy bemutassa felületesen, hogy a végén kinek mihez van joga és mire.
+  - [ ] **4.6 Adatmodell és tudáskezelés**
+    - [ ] **4.6.1 Az adatmodell felépítése és kapcsolatai** -> ER-diagram, adjon betekintést a rendszer főbb entitásaiba, és azok kapcsolataiba
+    - [ ] **4.6.2 A tudás életciklusa és a párhuzamos módosítás** -> Mi számít tudásnak, mikor elavult egy tudás, milyen tudásokat különböztet meg a rendszer (patch és konkrét tudás), hogyan kezeli a rendszer a párhuzamos módosítás problémáját, illetve a tudásfoszlányokat hogyan köti össze
+  - [ ] **4.7 Kliensek felületi terve** -> wireframe-k, futáskövetés, eredménykövetés, navigáció, navigációs elemek célja (pl. runs -> összes futás, még elvégzett futás is, workers -> pillanatnyi elfoglaltsága a workereknek, mit csinálnak éppen. bár ugyanannak tűnik, mégis mi a különbség és miért kell külön)
+
