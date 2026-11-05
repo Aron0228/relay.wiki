@@ -7,6 +7,7 @@
 - [[Funkcionális leírás]]
 - [[Feladatkiírás]]
 - [[Tartalomjegyzék TERV]]
+- [[AI használat]]
 
 ---
 
